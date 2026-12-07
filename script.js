@@ -1,172 +1,187 @@
-// STATE MANAGEMENT
+// STATE
 let currentUser = "";
 let selectedNominal = 0;
 let isAfkActive = false;
-let afkInterval;
+let afkInterval = null;
 let afkSeconds = 0;
 
-// ELEMEN DOM
-const screens = document.querySelectorAll('.screen');
-const overlay = document.getElementById('overlay');
-const progressBar = document.getElementById('progressBar');
-const loadingLog = document.getElementById('loadingLog');
+// DOM ELEMENTS
+const views = document.querySelectorAll('.view');
+const processOverlay = document.getElementById('processOverlay');
+const termProgress = document.getElementById('termProgress');
+const termLogs = document.getElementById('termLogs');
 
-// 1. FUNGSI PINDAH LAYAR (SPA)
-function showScreen(id) {
-    screens.forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+// 1. NAVIGASI HALAMAN (SPA)
+function navigateTo(viewId) {
+    // Sembunyikan semua view
+    views.forEach(v => v.classList.remove('active'));
+    
+    // Tampilkan view target
+    const target = document.getElementById('screen-' + viewId);
+    if (target) {
+        target.classList.add('active');
+    }
+    
+    // Atur visibilitas Bottom Nav
+    const nav = document.getElementById('bottomNav');
+    if (viewId === 'login') {
+        nav.style.display = 'none';
+    } else {
+        nav.style.display = 'flex';
+    }
 }
 
-// 2. LOGIKA LOGIN
-function login() {
-    const user = document.getElementById('usernameInput').value;
-    if(!user) return alert("Masukkan Username!");
+// 2. LOGIKA LOGIN (Anti-Bug)
+function handleLogin() {
+    const input = document.getElementById('usernameInput').value.trim();
     
-    currentUser = user;
-    document.getElementById('dashUsername').innerText = user;
+    if (!input) {
+        alert("Username tidak boleh kosong!");
+        return;
+    }
+
+    currentUser = input;
     
-    // Animasi Loading 2 detik
-    overlay.classList.remove('hidden');
-    document.getElementById('loadingTitle').innerText = "Autentikasi...";
-    loadingLog.innerText = "> Membaca data akun...";
+    // Tampilkan loader
+    document.getElementById('loginLoader').classList.remove('hidden');
     
+    // Jeda 1.5 detik
     setTimeout(() => {
-        overlay.classList.add('hidden');
-        showScreen('screen-dashboard');
-    }, 2000);
+        // Sembunyikan loader
+        document.getElementById('loginLoader').classList.add('hidden');
+        
+        // Update Username di dashboard
+        document.getElementById('homeUsername').innerText = currentUser;
+        document.getElementById('profileUsername').innerText = currentUser;
+        
+        // Arahkan ke Home
+        navigateTo('home');
+        
+        // Reset bottom nav ke tab pertama (Home)
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(n => n.classList.remove('active'));
+        if(navItems.length > 0) navItems[0].classList.add('active');
+        
+    }, 1500);
 }
 
-// 3. FUNGSI NAVIGASI MENU
-function openMenu(menu) {
-    if(menu === 'robux') showScreen('screen-robux');
-    if(menu === 'grind') showScreen('screen-grind');
-    if(menu === 'afk') showScreen('screen-afk');
-    if(menu === 'skin') showScreen('screen-skin');
-    if(menu === 'boost') alert("Fitur Boost akan hadir segera!");
+// 3. NAVIGASI TAB BAWAH
+function switchTab(tabId, element) {
+    // Update class active di tombol
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    element.classList.add('active');
+    
+    // Pindah halaman
+    navigateTo(tabId);
 }
 
-function goBack() {
-    showScreen('screen-dashboard');
-}
-
-// 4. LOGIKA ROBUX GENERATOR
+// 4. LOGIKA ROBUX
 function selectNominal(el, amount) {
-    document.querySelectorAll('.nominal-item').forEach(item => item.classList.remove('selected'));
+    document.querySelectorAll('.nominal-card').forEach(c => c.classList.remove('selected'));
     el.classList.add('selected');
     selectedNominal = amount;
     document.getElementById('customRobux').value = "";
 }
 
-function selectCustom() {
-    document.querySelectorAll('.nominal-item').forEach(item => item.classList.remove('selected'));
-    let val = document.getElementById('customRobux').value;
-    if(val > 10000) {
+function handleCustom() {
+    document.querySelectorAll('.nominal-card').forEach(c => c.classList.remove('selected'));
+    let val = parseInt(document.getElementById('customRobux').value);
+    if (val > 10000) {
         document.getElementById('customRobux').value = 10000;
-        selectedNominal = 10000;
-    } else {
-        selectedNominal = val;
+        val = 10000;
     }
+    selectedNominal = val || 0;
 }
 
-function processRobux() {
-    if(!selectedNominal || selectedNominal <= 0) return alert("Pilih nominal atau masukkan custom amount!");
-    
-    // Jalankan Overlay
-    overlay.classList.remove('hidden');
-    document.getElementById('loadingTitle').innerText = "Memproses...";
-    
-    let currentProgress = 0;
-    progressBar.style.width = "0%";
-    
-    // Log Terminal Palsu
-    const logs = [
-        "[SYS] Menghubungkan ke Server Roblox...",
-        "[AUTH] Memverifikasi akun " + currentUser + "...",
-        "[API] Bypassing Firewall Garena...", // Garena? biar aja keliatan hacker
-        "[MEM] Menyuntikkan " + selectedNominal + " R$...",
-        "[OK] Proses Selesai. Membuka akses."
-    ];
-    
-    let logIndex = 0;
-    
-    const interval = setInterval(() => {
-        currentProgress += 4; // Naik 4% tiap 200ms (Total 5 detik)
-        progressBar.style.width = currentProgress + "%";
-        
-        // Ganti teks log tiap 20%
-        if(currentProgress % 20 === 0 && logIndex < logs.length) {
-            loadingLog.innerText = logs[logIndex];
-            logIndex++;
-        }
-        
-        if(currentProgress >= 100) {
-            clearInterval(interval);
-            setTimeout(() => {
-                document.getElementById('loadingTitle').innerText = "BERHASIL!";
-                loadingLog.style.color = "var(--neon-green)";
-                loadingLog.innerText = selectedNominal + " R$ Telah Dikirim!";
-                
-                setTimeout(() => {
-                    overlay.classList.add('hidden');
-                    loadingLog.style.color = "var(--neon-cyan)";
-                    showScreen('screen-dashboard');
-                    selectedNominal = 0;
-                }, 2000);
-            }, 500);
-        }
-    }, 200);
-}
-
-// 5. LOGIKA AUTO-GRIND
+// 5. LOGIKA TOGGLE (GRIND)
 function toggleSwitch(el) {
     el.classList.toggle('active');
 }
 
-function startGrind() {
-    overlay.classList.remove('hidden');
-    document.getElementById('loadingTitle').innerText = "Menginjeksi Script...";
-    progressBar.style.width = "0%";
+// 6. LOGIKA PROSES (OVERLAY TERMINAL)
+function startProcess(type) {
+    if (type === 'robux' && selectedNominal <= 0) {
+        alert("Pilih nominal terlebih dahulu!");
+        return;
+    }
+
+    // Munculkan Overlay
+    processOverlay.classList.remove('hidden');
+    termProgress.style.width = "0%";
+    termProgress.style.background = "var(--neon-cyan)";
+    termLogs.innerHTML = "";
     
-    const grindLogs = [
-        "[HOOK] Membaca Memory Address...",
-        "[EXEC] Loading Auto-Farm Script...",
-        "[BYPASS] Mematikan Anti-Cheat...",
-        "[OK] Grinding Berjalan di Background!"
+    const title = document.getElementById('termTitle');
+    title.innerText = type === 'robux' ? "MENGHUBUNGKAN KE SERVER..." : "MEMBACA MEMORI GAME...";
+
+    const logs = type === 'robux' ? [
+        "> Menginisialisasi koneksi aman...",
+        "> Memverifikasi akun " + currentUser + "...",
+        "> Bypass Firewall... [OK]",
+        "> Menyuntikkan " + selectedNominal + " R$...",
+        "> Proses Selesai. Mengirim data."
+    ] : [
+        "> Menghubungkan ke Memory Game...",
+        "> Mencari alamat Script...",
+        "> Membaca fungsi Auto-Farm...",
+        "> Bypass Anti-Cheat... [OK]",
+        "> Injecting Script... Success."
     ];
+
+    let currentLog = 0;
+    let progress = 0;
     
-    let p = 0;
-    let l = 0;
-    const intv = setInterval(() => {
-        p += 5;
-        progressBar.style.width = p + "%";
-        if(p % 25 === 0 && l < grindLogs.length) {
-            loadingLog.innerText = grindLogs[l];
-            l++;
+    const addLog = () => {
+        if (currentLog < logs.length) {
+            const p = document.createElement('p');
+            p.innerText = logs[currentLog];
+            termLogs.appendChild(p);
+            currentLog++;
         }
-        if(p >= 100) {
-            clearInterval(intv);
+    };
+
+    const interval = setInterval(() => {
+        progress += 5;
+        termProgress.style.width = progress + "%";
+        
+        if (progress % 20 === 0) addLog();
+
+        if (progress >= 100) {
+            clearInterval(interval);
+            title.innerText = "BERHASIL!";
+            termProgress.style.background = "var(--neon-green)";
+            
             setTimeout(() => {
-                document.getElementById('loadingTitle').innerText = "GRINDING AKTIF!";
-                loadingLog.innerText = "> Anda bisa menutup aplikasi ini.";
-                setTimeout(() => {
-                    overlay.classList.add('hidden');
-                    showScreen('screen-dashboard');
-                }, 2000);
-            }, 500);
+                processOverlay.classList.add('hidden');
+                
+                if (type === 'robux') {
+                    alert(`Berhasil mengirim ${selectedNominal} Robux ke ${currentUser}!`);
+                    selectedNominal = 0;
+                } else {
+                    alert(`Script Auto-Grind Aktif di Background!`);
+                }
+                
+                // Kembali ke Home
+                navigateTo('home');
+                const navItems = document.querySelectorAll('.nav-item');
+                navItems.forEach(n => n.classList.remove('active'));
+                if(navItems.length > 0) navItems[0].classList.add('active');
+                
+            }, 2000);
         }
-    }, 100); // Sedikit lebih cepat dari robux
+    }, 100);
 }
 
-// 6. LOGIKA AFK & BOOSTER
+// 7. LOGIKA AFK & BOOSTER
 function toggleAfk() {
     const btn = document.getElementById('btnAfk');
     const clock = document.getElementById('afkClock');
-    
-    if(!isAfkActive) {
+
+    if (!isAfkActive) {
         isAfkActive = true;
         btn.innerText = "MATIKAN AFK";
-        btn.style.color = "var(--roblox-red)";
         btn.style.borderColor = "var(--roblox-red)";
+        btn.style.color = "var(--roblox-red)";
         
         afkInterval = setInterval(() => {
             afkSeconds++;
@@ -177,19 +192,22 @@ function toggleAfk() {
         }, 1000);
     } else {
         isAfkActive = false;
-        btn.innerText = "AKTIFKAN AFK";
-        btn.style.color = "var(--neon-cyan)";
-        btn.style.borderColor = "var(--neon-cyan)";
+        btn.innerText = "MULAI AFK";
+        btn.style.borderColor = "var(--text-gray)";
+        btn.style.color = "var(--text-white)";
         clearInterval(afkInterval);
     }
 }
 
-function boostSystem() {
-    const fill = document.getElementById('boostFill');
-    fill.style.width = "0%";
-    setTimeout(() => fill.style.width = "100%", 500); // Animasi naik
+function runBooster() {
+    const bar = document.getElementById('boostBar');
+    bar.style.width = "0%";
+    
     setTimeout(() => {
-        alert("Sistem Berhasil Dioptimalkan!\nPing: 15ms\nRAM: 2GB Freed");
-        fill.style.width = "0%";
-    }, 2000);
+        bar.style.width = "100%";
+        setTimeout(() => {
+            alert("RAM Berhasil Dibersihkan!\nPing: 10ms");
+            bar.style.width = "0%";
+        }, 1500);
+    }, 500);
 }
