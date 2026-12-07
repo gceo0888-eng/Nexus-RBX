@@ -37,6 +37,7 @@
                         </div>
                     </div>
                     
+                    <!-- Tombol memanggil handleLogin() -->
                     <button class="btn-primary" onclick="handleLogin()">
                         <span>OTORISASI AKUN</span>
                         <div class="loader hidden" id="loginLoader"></div>
@@ -72,6 +73,7 @@
                         <span class="badge-premium">PRO MEMBER</span>
                         <h2>Nexus RBX Ultimate</h2>
                         <p>Akses semua fitur premium tanpa batas.</p>
+                        <!-- Tombol panggil navigateTo -->
                         <button class="btn-small" onclick="navigateTo('robux')">Mulai Sekarang</button>
                     </div>
                     <div class="banner-graphic">💎</div>
@@ -80,9 +82,9 @@
                 <!-- Quick Actions -->
                 <div class="section-title">
                     <h4>Layanan Cepat</h4>
-                    <span class="see-all">Lihat Semua</span>
                 </div>
                 <div class="quick-grid">
+                    <!-- Panggil navigateTo -->
                     <div class="glass-panel quick-item" onclick="navigateTo('robux')">
                         <div class="q-icon">💎</div>
                         <span>Robux Gen</span>
@@ -101,7 +103,7 @@
                     </div>
                 </div>
 
-                <!-- Recent Activity (Dummy) -->
+                <!-- Recent Activity -->
                 <div class="section-title">
                     <h4>Aktivitas Terakhir</h4>
                 </div>
@@ -261,8 +263,30 @@
             </div>
         </div>
 
-        <!-- ================= BOTTOM NAVIGATION ================= -->
-        <nav class="bottom-nav glass-panel" id="bottomNav">
+        <!-- ================= SCREEN: PROFILE ================= -->
+        <div id="screen-profile" class="view">
+            <header class="app-header glass-panel">
+                <h3>Profil Saya</h3>
+                <div class="icon-btn">⚙️</div>
+            </header>
+            <div class="scroll-content">
+                <div class="glass-panel profile-header-card text-center">
+                    <div class="avatar-large"></div>
+                    <h2 id="profileUsername">Player</h2>
+                    <span class="badge-vip">★ VIP MEMBER</span>
+                </div>
+                <div class="glass-panel mt-20">
+                    <div class="menu-list">
+                        <div class="menu-list-item">Pengaturan Akun <span>❯</span></div>
+                        <div class="menu-list-item">Keamanan <span>❯</span></div>
+                        <div class="menu-list-item text-danger" onclick="location.reload()">Keluar <span>❯</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav glass-panel" id="bottomNav" style="display: none;">
             <div class="nav-item active" onclick="switchTab('home', this)">
                 <div class="nav-icon">🏠</div>
                 <span>Beranda</span>
@@ -280,28 +304,6 @@
                 <span>Profil</span>
             </div>
         </nav>
-
-        <!-- SCREEN PROFILE (DUMMY) -->
-        <div id="screen-profile" class="view">
-            <header class="app-header glass-panel">
-                <h3>Profil Saya</h3>
-                <div class="icon-btn">⚙️</div>
-            </header>
-            <div class="scroll-content">
-                <div class="glass-panel profile-header-card text-center">
-                    <div class="avatar-large"></div>
-                    <h2 id="profileUsername">Player</h2>
-                    <span class="badge-vip">★ VIP MEMBER</span>
-                </div>
-                <div class="glass-panel mt-20">
-                    <div class="menu-list">
-                        <div class="menu-list-item">Pengaturan Akun <span>❯</span></div>
-                        <div class="menu-list-item">Keamanan <span>❯</span></div>
-                        <div class="menu-list-item text-danger">Keluar <span>❯</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </div>
 
