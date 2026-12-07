@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <title>Nexus RBX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+  <div id="app">
+    <section id="loginScreen" class="screen auth-screen">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>N</span></div>
+        <div><div class="brand-name">NEXUS <b>RBX</b></div><div class="brand-sub">GAMING UTILITY HUB</div></div>
+      </div>
+      <div class="glass auth-card">
+        <div class="eyebrow"><span class="live-dot"></span> WELCOME TO NEXUS</div>
+        <h1>Level up your<br><span>Roblox experience.</span></h1>
+        <p class="muted">Masuk menggunakan username Roblox publik untuk membuka dashboard Nexus.</p>
+        <label class="field-label" for="usernameInput">ROBLOX USERNAME</label>
+        <div class="input-wrap"><span class="input-prefix">@</span><input id="usernameInput" maxlength="20" autocomplete="off" placeholder="Masukkan username Roblox"></div>
+        <button id="loginButton" class="btn btn-primary btn-full">CONTINUE <span>↗</span></button>
+        <p class="micro-note">Nexus RBX bukan aplikasi resmi Roblox. Jangan masukkan password akun.</p>
+      </div>
+      <div class="auth-footer">NEXUS RBX <span>•</span> WEB APP 1.0</div>
+    </section>
+
+    <section id="dashboardScreen" class="screen hidden">
+      <header class="topbar">
+        <a class="brand-mini" href="#" aria-label="Nexus RBX home"><span class="mini-mark">N</span><span>NEXUS <b>RBX</b></span></a>
+        <button id="profileButton" class="profile-chip"><span id="userInitial" class="avatar-initial">N</span><span id="headerUsername">Player</span><span class="chevron">⌄</span></button>
+      </header>
+      <main class="main-content">
+        <section class="hero glass">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> YOUR GAMING COMPANION</div>
+            <h1>Welcome back,<br><span id="welcomeUsername">Player</span></h1>
+            <p>Semua kebutuhan utility gaming-mu, dalam satu tempat.</p>
+            <button class="btn btn-primary" data-go="robuxScreen">EXPLORE TOOLS <span>↗</span></button>
+          </div>
+          <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">N</div><span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span></div>
+          <div class="hero-tag">NEXUS <b>01</b></div>
+        </section>
+
+        <div class="section-heading"><div><div class="eyebrow">DISCOVER</div><h2>Explore dashboard</h2></div><span class="section-count">05 MODULES</span></div>
+        <section class="menu-grid">
+          <button class="menu-card glass menu-featured" data-go="robuxScreen"><span class="menu-icon cyan">◈</span><span class="menu-title">Generate Robux</span><span class="menu-desc">Pilih nominal & cek kesiapan transaksi</span><span class="menu-arrow">↗</span></button>
+          <button class="menu-card glass" data-go="avatarScreen"><span class="menu-icon violet">◇</span><span class="menu-title">Skin & Avatar</span><span class="menu-desc">Jelajahi inspirasi avatar</span><span class="menu-arrow">↗</span></button>
+          <button class="menu-card glass" data-go="premiumScreen"><span class="menu-icon gold">✦</span><span class="menu-title">Premium</span><span class="menu-desc">Paket dan informasi membership</span><span class="menu-arrow">↗</span></button>
+          <button class="menu-card glass" data-go="accountScreen"><span class="menu-icon blue">◎</span><span class="menu-title">Info Akun</span><span class="menu-desc">Detail sesi dan profil lokal</span><span class="menu-arrow">↗</span></button>
+          <button class="menu-card glass" data-go="toolsScreen"><span class="menu-icon green">⌘</span><span class="menu-title">Tools</span><span class="menu-desc">Utility sederhana untuk username</span><span class="menu-arrow">↗</span></button>
+        </section>
+
+        <section class="notice glass"><span class="notice-icon">ⓘ</span><div><b>Transaksi aman dan transparan</b><p>Fitur transaksi akan aktif setelah API provider resmi dikonfigurasi. Saat ini belum ada Robux atau membership yang dikirim.</p></div></section>
+      </main>
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-go="dashboardScreen"><span>⌂</span>Home</button>
+        <button class="nav-item" data-go="robuxScreen"><span>◈</span>Robux</button>
+        <button class="nav-item" data-go="avatarScreen"><span>◇</span>Avatar</button>
+        <button class="nav-item" data-go="accountScreen"><span>◎</span>Akun</button>
+      </nav>
+    </section>
+
+    <section id="robuxScreen" class="screen hidden inner-screen">
+      <header class="page-header"><button class="back-btn" data-back>←</button><div><div class="eyebrow">NEXUS MARKET</div><h2>Generate Robux</h2></div><span class="header-symbol cyan">◈</span></header>
+      <main class="page-content">
+        <div class="glass balance-card"><div><span class="muted small">ACCOUNT DESTINATION</span><h3 id="robuxTarget">@Player</h3><p class="muted small">Username tujuan dari sesi ini</p></div><div class="balance-icon">R$</div></div>
+        <div class="section-heading compact"><div><div class="eyebrow">STEP 01</div><h2>Pilih nominal</h2></div><span class="muted small">ROBux</span></div>
+        <div id="amountGrid" class="amount-grid">
+          <button class="amount-option glass" data-amount="10">10 <small>R$</small></button>
+          <button class="amount-option glass" data-amount="20">20 <small>R$</small></button>
+          <button class="amount-option glass" data-amount="30">30 <small>R$</small></button>
+          <button class="amount-option glass" data-amount="250">250 <small>R$</small></button>
+          <button class="amount-option glass" data-amount="500">500 <small>R$</small></button>
+          <button class="amount-option glass" data-amount="1000">1.000 <small>R$</small></button>
+          <button class="amount-option glass" data-amount="5000">5.000 <small>R$</small></button>
+        </div>
+        <div class="glass custom-card"><label class="field-label" for="customAmount">CUSTOM AMOUNT <span>MAX 10.000</span></label><input id="customAmount" class="text-input" type="number" inputmode="numeric" min="1" max="10000" placeholder="Masukkan nominal sendiri"><p class="muted small">Pilih nominal di atas atau isi jumlah khusus.</p></div>
+        <div class="glass transaction-note"><span>ⓘ</span><p><b>API belum terhubung.</b> Tombol di bawah akan memeriksa kesiapan integrasi dan tidak akan mengirim transaksi atau menampilkan status sukses palsu.</p></div>
+        <button id="generateButton" class="btn btn-primary btn-full btn-large">GENERATE SEKARANG <span>↗</span></button>
+      </main>
+    </section>
+
+    <section id="avatarScreen" class="screen hidden inner-screen">
+      <header class="page-header"><button class="back-btn" data-back>←</button><div><div class="eyebrow">STYLE GALLERY</div><h2>Skin & Avatar</h2></div><span class="header-symbol violet">◇</span></header>
+      <main class="page-content">
+        <p class="muted page-intro">Temukan inspirasi tampilan avatar untuk karakter gaming-mu.</p>
+        <div class="avatar-grid">
+          <button class="avatar-card glass" data-avatar="Cyber Runner" data-emoji="🧑‍🚀"><span class="avatar-art art-cyan">🧑‍🚀</span><b>Cyber Runner</b><small>Futuristic • Neon</small></button>
+          <button class="avatar-card glass" data-avatar="Shadow Ninja" data-emoji="🥷"><span class="avatar-art art-violet">🥷</span><b>Shadow Ninja</b><small>Stealth • Dark</small></button>
+          <button class="avatar-card glass" data-avatar="Pixel Hero" data-emoji="🦸"><span class="avatar-art art-orange">🦸</span><b>Pixel Hero</b><small>Classic • Hero</small></button>
+          <button class="avatar-card glass" data-avatar="Cosmic Explorer" data-emoji="👩‍🚀"><span class="avatar-art art-blue">👩‍🚀</span><b>Cosmic Explorer</b><small>Space • Future</small></button>
+          <button class="avatar-card glass" data-avatar="Frost Guardian" data-emoji="❄️"><span class="avatar-art art-ice">❄️</span><b>Frost Guardian</b><small>Ice • Fantasy</small></button>
+          <button class="avatar-card glass" data-avatar="Golden Legend" data-emoji="👑"><span class="avatar-art art-gold">👑</span><b>Golden Legend</b><small>Royal • Premium</small></button>
+          <button class="avatar-card glass" data-avatar="Street Artist" data-emoji="🎧"><span class="avatar-art art-pink">🎧</span><b>Street Artist</b><small>Urban • Style</small></button>
+          <button class="avatar-card glass" data-avatar="Forest Mage" data-emoji="🧙"><span class="avatar-art art-green">🧙</span><b>Forest Mage</b><small>Nature • Magic</small></button>
+        </div>
+      </main>
+    </section>
+
+    <section id="premiumScreen" class="screen hidden inner-screen">
+      <header class="page-header"><button class="back-btn" data-back>←</button><div><div class="eyebrow">MEMBERSHIP CENTER</div><h2>Premium</h2></div><span class="header-symbol gold">✦</span></header>
+      <main class="page-content">
+        <div class="premium-banner glass"><span class="premium-gem">✦</span><div class="eyebrow">MEMBERSHIP OVERVIEW</div><h2>Unlock your next level.</h2><p class="muted">Informasi paket membership dan Game Pass. Ketersediaan serta pembelian mengikuti sistem resmi masing-masing layanan.</p></div>
+        <article class="plan-card glass"><div class="plan-top"><span class="plan-icon">✦</span><span class="plan-label">MONTHLY</span></div><h3>Premium 1 Bulan</h3><p class="muted">Informasi paket membership bulanan.</p><ul><li>Detail benefit membership</li><li>Periode berlangganan</li><li>Petunjuk pembelian resmi</li></ul><button class="btn btn-outline btn-full" data-plan="Premium 1 Bulan">LIHAT DETAIL</button></article>
+        <article class="plan-card glass plan-highlight"><div class="plan-top"><span class="plan-icon">♛</span><span class="plan-label">GAME PASS</span></div><h3>Premium Permanen</h3><p class="muted">Informasi Game Pass dari pengalaman atau game terkait.</p><ul><li>Detail benefit Game Pass</li><li>Ketentuan dari pembuat game</li><li>Pembelian melalui kanal resmi</li></ul><button class="btn btn-primary btn-full" data-plan="Premium Permanen">LIHAT DETAIL</button></article>
+      </main>
+    </section>
+
+    <section id="accountScreen" class="screen hidden inner-screen">
+      <header class="page-header"><button class="back-btn" data-back>←</button><div><div class="eyebrow">PERSONAL SPACE</div><h2>Info Akun</h2></div><span class="header-symbol blue">◎</span></header>
+      <main class="page-content">
+        <div class="glass account-card"><div id="accountInitial" class="account-avatar">N</div><div><div class="eyebrow">SIGNED IN AS</div><h2 id="accountUsername">Player</h2><p class="muted small">Username lokal • bukan autentikasi Roblox</p></div></div>
+        <div class="glass info-list"><div><span>Application</span><b>Nexus RBX</b></div><div><span>Version</span><b>1.0.0</b></div><div><span>Session</span><b class="status-text">Active</b></div><div><span>Transaction API</span><b class="warning-text">Not connected</b></div></div>
+        <button id="logoutButton" class="btn btn-danger btn-full">LOG OUT</button>
+      </main>
+    </section>
+
+    <section id="toolsScreen" class="screen hidden inner-screen">
+      <header class="page-header"><button class="back-btn" data-back>←</button><div><div class="eyebrow">QUICK UTILITIES</div><h2>Tools</h2></div><span class="header-symbol green">⌘</span></header>
+      <main class="page-content">
+        <div class="glass tool-card"><div class="eyebrow">USERNAME FORMATTER</div><h3>Profile handle</h3><p class="muted small">Buat tampilan username yang rapi.</p><div class="tool-output" id="formattedUsername">@Player</div><button id="copyUsername" class="btn btn-outline btn-full">COPY USERNAME</button></div>
+        <div class="glass tool-card"><div class="eyebrow">RANDOM NAME</div><h3>Username idea generator</h3><p class="muted small">Buat ide nama acak untuk inspirasi.</p><div class="tool-output" id="randomName">NexusPlayer</div><button id="randomButton" class="btn btn-primary btn-full">GENERATE NAME</button></div>
+      </main>
+    </section>
+  </div>
+
+  <div id="loadingOverlay" class="overlay hidden" aria-live="polite"><div class="glass overlay-card"><div class="spinner"></div><h3 id="loadingTitle">Memuat...</h3><p id="loadingText" class="muted">Mohon tunggu sebentar.</p></div></div>
+  <div id="modalOverlay" class="overlay hidden"><div class="glass modal-card"><button id="modalClose" class="modal-close" aria-label="Tutup">×</button><div id="modalIcon" class="modal-icon">✦</div><h3 id="modalTitle">Informasi</h3><p id="modalText" class="muted">Detail.</p><button id="modalAction" class="btn btn-primary btn-full">MENGERTI</button></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <button id="systemButton" class="system-widget"><span class="system-shield">✓</span><span><b>SYSTEM STATUS</b><small>INTERFACE ACTIVE</small></span></button>
+</body>
+</html>
