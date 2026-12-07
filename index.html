@@ -3,326 +3,558 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Nexus RBX - Premium Tool</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <title>NEXUS RBX - Premium</title>
+    <!-- Tailwind CSS untuk desain cepat & modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: { dark: '#0B0F19', glass: 'rgba(255, 255, 255, 0.03)', border: 'rgba(255, 255, 255, 0.08)' },
+                        neon: { cyan: '#00E5FF', green: '#00FF41', red: '#FF3366' }
+                    }
+                }
+            }
+        }
+    </script>
 
-    <!-- BACKGROUND LIQUID -->
-    <div class="bg-blur-layer">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: white;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden; /* Mencegah scroll di body utama */
+        }
 
-    <!-- MAIN APP CONTAINER -->
-    <div class="app-shell">
+        /* Background Orbs */
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; }
+        .orb-1 { width: 300px; height: 300px; background: rgba(0, 229, 255, 0.15); top: -50px; left: -50px; }
+        .orb-2 { width: 350px; height: 350px; background: rgba(255, 51, 102, 0.1); bottom: 0; right: -100px; }
+
+        /* Liquid Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
         
-        <!-- ================= SCREEN: LOGIN ================= -->
-        <div id="screen-login" class="view active">
-            <div class="login-wrapper">
-                <div class="glass-panel login-card">
-                    <div class="brand-logo">
-                        <div class="logo-icon">N</div>
-                        <h1 class="brand-name">NEXUS<span>RBX</span></h1>
-                        <p class="brand-tagline">PREMIUM GAMING UTILITY</p>
+        .glass-panel { @apply glass rounded-3xl p-5; }
+
+        /* Sembunyikan scrollbar */
+        ::-webkit-scrollbar { display: none; }
+        .scroll-area { -ms-overflow-style: none; scrollbar-width: none; overflow-y: auto; height: 100%; padding-bottom: 100px; }
+
+        /* Animasi Transisi Halaman */
+        .page { display: none; opacity: 0; transition: opacity 0.3s ease; height: 100%; flex-direction: column; }
+        .page.active { display: flex; opacity: 1; }
+
+        /* Input Custom */
+        input { outline: none; }
+        input::placeholder { color: rgba(255, 255, 255, 0.3); }
+        
+        /* Tombol Glow */
+        .btn-glow { position: relative; overflow: hidden; transition: 0.2s; }
+        .btn-glow:active { transform: scale(0.97); }
+        .btn-glow::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .btn-glow:active::before { left: 100%; }
+    </style>
+</head>
+<body class="h-screen flex justify-center font-sans relative">
+
+    <!-- Background Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- App Container -->
+    <div class="w-full max-w-md h-full relative overflow-hidden flex flex-col">
+
+        <!-- ================= 1. LOGIN PAGE ================= -->
+        <div id="page-login" class="page active px-6 justify-center">
+            <div class="glass-panel text-center py-10 relative overflow-hidden">
+                <!-- Highlight effect -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon-cyan to-transparent opacity-50"></div>
+                
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-neon-cyan to-blue-600 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(0,229,255,0.3)]">
+                    <i class="fa-brands fa-roblox text-4xl text-black"></i>
+                </div>
+                
+                <h1 class="text-3xl font-extrabold tracking-tight mb-1">NEXUS<span class="text-neon-cyan">RBX</span></h1>
+                <p class="text-xs text-gray-400 tracking-widest uppercase mb-8">Premium Gaming Utility</p>
+
+                <div class="text-left mb-5">
+                    <label class="text-xs font-semibold text-neon-cyan mb-2 block uppercase tracking-wider">Username Roblox</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                        <input type="text" id="usernameInput" placeholder="Masukkan username..." class="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-neon-cyan transition-colors">
                     </div>
-                    
-                    <div class="input-field">
-                        <label>Username Roblox</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">@</span>
-                            <input type="text" id="usernameInput" placeholder="Masukkan username Anda">
-                        </div>
+                </div>
+
+                <button onclick="handleLogin()" class="btn-glow w-full bg-neon-cyan/10 border border-neon-cyan text-neon-cyan font-bold py-4 rounded-xl flex items-center justify-center gap-2">
+                    <span id="loginText">OTORISASI AKUN</span>
+                    <i id="loginLoader" class="fa-solid fa-circle-notch fa-spin hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= 2. DASHBOARD PAGE ================= -->
+        <div id="page-home" class="page">
+            <!-- Header -->
+            <div class="px-6 pt-8 pb-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full border-2 border-neon-cyan p-0.5 relative">
+                        <img src="https://tr.rbxcdn.com/38c6edcb50633730ff4cf39ac8859840/150/150/AvatarHeadshot/Png" class="w-full h-full rounded-full object-cover bg-gray-800">
+                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-neon-green rounded-full border-2 border-brand-dark"></div>
                     </div>
-                    
-                    <!-- Tombol memanggil handleLogin() -->
-                    <button class="btn-primary" onclick="handleLogin()">
-                        <span>OTORISASI AKUN</span>
-                        <div class="loader hidden" id="loginLoader"></div>
-                    </button>
-                    
-                    <p class="login-footer">Dengan masuk, Anda menyetujui Ketentuan Layanan.</p>
+                    <div>
+                        <p class="text-xs text-gray-400">Selamat datang,</p>
+                        <h2 id="homeUsername" class="text-lg font-bold">Player</h2>
+                    </div>
+                </div>
+                <div class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-bell text-gray-300"></i>
+                </div>
+            </div>
+
+            <div class="scroll-area px-6">
+                <!-- Banner -->
+                <div class="glass-panel mt-2 mb-8 relative overflow-hidden bg-gradient-to-r from-blue-900/40 to-black/40 border-white/10">
+                    <div class="relative z-10 w-2/3">
+                        <span class="bg-gradient-to-r from-yellow-400 to-yellow-200 text-black text-[10px] font-extrabold px-2 py-1 rounded mb-2 inline-block">PRO MEMBER</span>
+                        <h3 class="text-xl font-bold mb-1 leading-tight">Nexus Ultimate<br>Access</h3>
+                        <p class="text-[11px] text-gray-400 mb-3">Buka semua fitur eksklusif.</p>
+                        <button onclick="navTo('robux')" class="bg-white text-black text-xs font-bold px-4 py-2 rounded-lg">Mulai</button>
+                    </div>
+                    <i class="fa-solid fa-gem absolute -right-4 -bottom-4 text-8xl text-white/5 rotate-12"></i>
+                </div>
+
+                <!-- Menu Grid -->
+                <h3 class="text-sm font-bold text-gray-300 mb-4 uppercase tracking-wider">Layanan Utama</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Item -->
+                    <div onclick="navTo('robux')" class="glass-panel !p-5 flex flex-col items-center justify-center aspect-square cursor-pointer hover:bg-white/5 transition">
+                        <i class="fa-solid fa-gem text-3xl text-neon-cyan mb-3 drop-shadow-[0_0_10px_rgba(0,229,255,0.5)]"></i>
+                        <span class="text-sm font-semibold">Robux Gen</span>
+                    </div>
+                    <!-- Item -->
+                    <div onclick="navTo('grind')" class="glass-panel !p-5 flex flex-col items-center justify-center aspect-square cursor-pointer hover:bg-white/5 transition">
+                        <i class="fa-solid fa-gamepad text-3xl text-purple-400 mb-3 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]"></i>
+                        <span class="text-sm font-semibold">Auto-Grind</span>
+                    </div>
+                    <!-- Item -->
+                    <div onclick="navTo('afk')" class="glass-panel !p-5 flex flex-col items-center justify-center aspect-square cursor-pointer hover:bg-white/5 transition">
+                        <i class="fa-regular fa-clock text-3xl text-yellow-400 mb-3 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]"></i>
+                        <span class="text-sm font-semibold">AFK Mode</span>
+                    </div>
+                    <!-- Item -->
+                    <div onclick="navTo('boost')" class="glass-panel !p-5 flex flex-col items-center justify-center aspect-square cursor-pointer hover:bg-white/5 transition">
+                        <i class="fa-solid fa-bolt text-3xl text-neon-green mb-3 drop-shadow-[0_0_10px_rgba(0,255,65,0.5)]"></i>
+                        <span class="text-sm font-semibold">FPS Boost</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= SCREEN: DASHBOARD (HOME) ================= -->
-        <div id="screen-home" class="view">
-            <header class="app-header glass-panel">
-                <div class="user-meta">
-                    <div class="avatar-container">
-                        <div class="avatar-img"></div>
-                        <div class="status-dot online"></div>
-                    </div>
-                    <div class="user-text">
-                        <span class="greeting">Selamat Datang,</span>
-                        <h3 id="homeUsername">Player</h3>
-                    </div>
-                </div>
-                <div class="header-actions">
-                    <div class="icon-btn">🔔</div>
-                </div>
-            </header>
-
-            <div class="scroll-content">
-                <!-- Banner Card -->
-                <div class="glass-panel banner-card">
-                    <div class="banner-content">
-                        <span class="badge-premium">PRO MEMBER</span>
-                        <h2>Nexus RBX Ultimate</h2>
-                        <p>Akses semua fitur premium tanpa batas.</p>
-                        <!-- Tombol panggil navigateTo -->
-                        <button class="btn-small" onclick="navigateTo('robux')">Mulai Sekarang</button>
-                    </div>
-                    <div class="banner-graphic">💎</div>
-                </div>
-
-                <!-- Quick Actions -->
-                <div class="section-title">
-                    <h4>Layanan Cepat</h4>
-                </div>
-                <div class="quick-grid">
-                    <!-- Panggil navigateTo -->
-                    <div class="glass-panel quick-item" onclick="navigateTo('robux')">
-                        <div class="q-icon">💎</div>
-                        <span>Robux Gen</span>
-                    </div>
-                    <div class="glass-panel quick-item" onclick="navigateTo('grind')">
-                        <div class="q-icon">⚔️</div>
-                        <span>Auto-Grind</span>
-                    </div>
-                    <div class="glass-panel quick-item" onclick="navigateTo('afk')">
-                        <div class="q-icon">⏱️</div>
-                        <span>AFK Mode</span>
-                    </div>
-                    <div class="glass-panel quick-item" onclick="navigateTo('history')">
-                        <div class="q-icon">📜</div>
-                        <span>Riwayat</span>
-                    </div>
-                </div>
-
-                <!-- Recent Activity -->
-                <div class="section-title">
-                    <h4>Aktivitas Terakhir</h4>
-                </div>
-                <div class="glass-panel activity-list">
-                    <div class="activity-item">
-                        <div class="act-icon success">✓</div>
-                        <div class="act-detail">
-                            <h5>Generate Robux</h5>
-                            <p>Berhasil mengirim 1.000 R$</p>
-                        </div>
-                        <span class="act-time">2j lalu</span>
-                    </div>
-                    <div class="activity-item">
-                        <div class="act-icon info">i</div>
-                        <div class="act-detail">
-                            <h5>Auto-Grind Aktif</h5>
-                            <p>Script berjalan di background</p>
-                        </div>
-                        <span class="act-time">5j lalu</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= SCREEN: ROBUX ================= -->
-        <div id="screen-robux" class="view">
-            <header class="app-header glass-panel">
-                <button class="btn-back" onclick="navigateTo('home')">❮</button>
-                <h3>Robux Generator</h3>
-                <div class="icon-btn">⚙️</div>
-            </header>
-
-            <div class="scroll-content">
-                <div class="glass-panel main-action-card">
-                    <div class="action-header">
-                        <div class="icon-large">💎</div>
-                        <div>
-                            <h3>Pilih Nominal</h3>
-                            <p>Pilih jumlah Robux yang diinginkan</p>
-                        </div>
-                    </div>
-                    
-                    <div class="nominal-grid">
-                        <div class="nominal-card" onclick="selectNominal(this, 10)"><span>10</span> R$</div>
-                        <div class="nominal-card" onclick="selectNominal(this, 50)"><span>50</span> R$</div>
-                        <div class="nominal-card" onclick="selectNominal(this, 100)"><span>100</span> R$</div>
-                        <div class="nominal-card" onclick="selectNominal(this, 500)"><span>500</span> R$</div>
-                        <div class="nominal-card" onclick="selectNominal(this, 1000)"><span>1K</span> R$</div>
-                        <div class="nominal-card" onclick="selectNominal(this, 5000)"><span>5K</span> R$</div>
-                    </div>
-
-                    <div class="input-field mt-20">
-                        <label>Custom Amount (Max 10.000)</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">R$</span>
-                            <input type="number" id="customRobux" placeholder="0" max="10000" oninput="handleCustom()">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-panel info-card">
-                    <p>⚠️ Pastikan username sudah benar. Robux akan dikirim dalam 1-5 menit.</p>
-                </div>
+        <!-- ================= 3. ROBUX PAGE ================= -->
+        <div id="page-robux" class="page">
+            <div class="px-6 pt-8 pb-4 flex items-center gap-4 z-10">
+                <button onclick="navTo('home')" class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="text-lg font-bold">Robux Generator</h2>
             </div>
             
-            <div class="bottom-action-bar glass-panel">
-                <button class="btn-primary w-100" onclick="startProcess('robux')">KONFIRMASI TRANSFER</button>
-            </div>
-        </div>
-
-        <!-- ================= SCREEN: AUTO GRIND ================= -->
-        <div id="screen-grind" class="view">
-            <header class="app-header glass-panel">
-                <button class="btn-back" onclick="navigateTo('home')">❮</button>
-                <h3>Auto-Grind System</h3>
-                <div class="icon-btn">⚙️</div>
-            </header>
-
-            <div class="scroll-content">
-                <div class="glass-panel main-action-card">
-                    <div class="action-header">
-                        <div class="icon-large">⚔️</div>
+            <div class="scroll-area px-6">
+                <div class="glass-panel mb-6">
+                    <div class="flex items-center gap-4 mb-6 border-b border-white/10 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-neon-cyan/20 flex items-center justify-center text-neon-cyan text-xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
                         <div>
-                            <h3>Konfigurasi Script</h3>
-                            <p>Aktifkan modul untuk memulai</p>
+                            <h3 class="font-bold">Pilih Nominal</h3>
+                            <p class="text-[11px] text-gray-400">Tentukan jumlah Robux.</p>
                         </div>
                     </div>
 
-                    <div class="toggle-list">
-                        <div class="toggle-item" onclick="toggleSwitch(this)">
-                            <div class="toggle-info">
-                                <h5>Auto Farm Coins</h5>
-                                <p>Mengumpulkan koin otomatis</p>
-                            </div>
-                            <div class="switch-ui"><div class="knob"></div></div>
-                        </div>
-                        <div class="toggle-item" onclick="toggleSwitch(this)">
-                            <div class="toggle-info">
-                                <h5>Auto Rebirth</h5>
-                                <p>Rebirth otomatis saat syarat terpenuhi</p>
-                            </div>
-                            <div class="switch-ui"><div class="knob"></div></div>
-                        </div>
-                        <div class="toggle-item" onclick="toggleSwitch(this)">
-                            <div class="toggle-info">
-                                <h5>Bypass Anti-Cheat</h5>
-                                <p>Menghindari deteksi sistem</p>
-                            </div>
-                            <div class="switch-ui"><div class="knob"></div></div>
+                    <div class="grid grid-cols-3 gap-3 mb-5">
+                        <div class="nominal-card glass !p-3 text-center rounded-xl cursor-pointer hover:border-neon-cyan transition" onclick="selectNominal(this, 10)"><span class="block text-lg font-bold">10</span><span class="text-[10px] text-gray-400">R$</span></div>
+                        <div class="nominal-card glass !p-3 text-center rounded-xl cursor-pointer hover:border-neon-cyan transition" onclick="selectNominal(this, 50)"><span class="block text-lg font-bold">50</span><span class="text-[10px] text-gray-400">R$</span></div>
+                        <div class="nominal-card glass !p-3 text-center rounded-xl cursor-pointer hover:border-neon-cyan transition" onclick="selectNominal(this, 100)"><span class="block text-lg font-bold">100</span><span class="text-[10px] text-gray-400">R$</span></div>
+                        <div class="nominal-card glass !p-3 text-center rounded-xl cursor-pointer hover:border-neon-cyan transition" onclick="selectNominal(this, 500)"><span class="block text-lg font-bold">500</span><span class="text-[10px] text-gray-400">R$</span></div>
+                        <div class="nominal-card glass !p-3 text-center rounded-xl cursor-pointer hover:border-neon-cyan transition" onclick="selectNominal(this, 1000)"><span class="block text-lg font-bold">1K</span><span class="text-[10px] text-gray-400">R$</span></div>
+                        <div class="nominal-card glass !p-3 text-center rounded-xl cursor-pointer hover:border-neon-cyan transition" onclick="selectNominal(this, 5000)"><span class="block text-lg font-bold">5K</span><span class="text-[10px] text-gray-400">R$</span></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="text-xs text-gray-400 block mb-2">Custom Amount (Max 10.000)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-neon-cyan font-bold">R$</span>
+                            <input type="number" id="customRobux" placeholder="0" class="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-lg font-bold focus:border-neon-cyan" oninput="handleCustom()">
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-brand-dark to-transparent pt-12">
+                <button onclick="startProcess('robux')" class="btn-glow w-full bg-neon-cyan text-black font-extrabold py-4 rounded-xl text-sm shadow-[0_0_20px_rgba(0,229,255,0.4)]">
+                    KONFIRMASI TRANSFER
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= 4. GRIND PAGE ================= -->
+        <div id="page-grind" class="page">
+            <div class="px-6 pt-8 pb-4 flex items-center gap-4 z-10">
+                <button onclick="navTo('home')" class="w-10 h-10 glass rounded-full flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2 class="text-lg font-bold">Auto-Grind System</h2>
             </div>
             
-            <div class="bottom-action-bar glass-panel">
-                <button class="btn-primary w-100" onclick="startProcess('grind')">INJEKSI SCRIPT</button>
-            </div>
-        </div>
+            <div class="scroll-area px-6">
+                <div class="glass-panel mb-6">
+                    <div class="flex items-center gap-4 mb-6 border-b border-white/10 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 text-xl">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Konfigurasi Script</h3>
+                            <p class="text-[11px] text-gray-400">Aktifkan modul otomatis.</p>
+                        </div>
+                    </div>
 
-        <!-- ================= SCREEN: AFK ================= -->
-        <div id="screen-afk" class="view">
-            <header class="app-header glass-panel">
-                <button class="btn-back" onclick="navigateTo('home')">❮</button>
-                <h3>AFK & Booster</h3>
-                <div class="icon-btn">⚙️</div>
-            </header>
-
-            <div class="scroll-content">
-                <div class="glass-panel main-action-card text-center">
-                    <h3>AFK Timer</h3>
-                    <p class="text-muted">Mencegah kick dari server</p>
-                    <div class="digital-clock" id="afkClock">00:00:00</div>
-                    <button class="btn-outline w-100" id="btnAfk" onclick="toggleAfk()">MULAI AFK</button>
-                </div>
-
-                <div class="glass-panel main-action-card text-center mt-20">
-                    <h3>Memory Booster</h3>
-                    <p class="text-muted">Optimalkan RAM perangkat</p>
-                    <div class="progress-bar"><div class="progress-fill" id="boostBar"></div></div>
-                    <button class="btn-outline w-100" onclick="runBooster()">BOOST SEKARANG</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= SCREEN: HISTORY ================= -->
-        <div id="screen-history" class="view">
-            <header class="app-header glass-panel">
-                <button class="btn-back" onclick="navigateTo('home')">❮</button>
-                <h3>Riwayat Transaksi</h3>
-            </header>
-            <div class="scroll-content">
-                <div class="glass-panel empty-state">
-                    <div class="empty-icon">📜</div>
-                    <h3>Belum Ada Riwayat</h3>
-                    <p>Semua transaksi Anda akan muncul di sini.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= SCREEN: PROFILE ================= -->
-        <div id="screen-profile" class="view">
-            <header class="app-header glass-panel">
-                <h3>Profil Saya</h3>
-                <div class="icon-btn">⚙️</div>
-            </header>
-            <div class="scroll-content">
-                <div class="glass-panel profile-header-card text-center">
-                    <div class="avatar-large"></div>
-                    <h2 id="profileUsername">Player</h2>
-                    <span class="badge-vip">★ VIP MEMBER</span>
-                </div>
-                <div class="glass-panel mt-20">
-                    <div class="menu-list">
-                        <div class="menu-list-item">Pengaturan Akun <span>❯</span></div>
-                        <div class="menu-list-item">Keamanan <span>❯</span></div>
-                        <div class="menu-list-item text-danger" onclick="location.reload()">Keluar <span>❯</span></div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-black/20 rounded-xl border border-white/5 cursor-pointer" onclick="toggleSwitch(this)">
+                            <div><h4 class="font-semibold text-sm">Auto Farm Coins</h4><p class="text-[10px] text-gray-400">Kumpulkan koin otomatis</p></div>
+                            <div class="switch w-12 h-6 bg-gray-700 rounded-full relative transition-colors"><div class="knob w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform"></div></div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-black/20 rounded-xl border border-white/5 cursor-pointer" onclick="toggleSwitch(this)">
+                            <div><h4 class="font-semibold text-sm">Auto Rebirth</h4><p class="text-[10px] text-gray-400">Rebirth otomatis</p></div>
+                            <div class="switch w-12 h-6 bg-gray-700 rounded-full relative transition-colors"><div class="knob w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform"></div></div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-black/20 rounded-xl border border-white/5 cursor-pointer" onclick="toggleSwitch(this)">
+                            <div><h4 class="font-semibold text-sm">Bypass Anti-Cheat</h4><p class="text-[10px] text-gray-400">Menghindari deteksi</p></div>
+                            <div class="switch w-12 h-6 bg-gray-700 rounded-full relative transition-colors"><div class="knob w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform"></div></div>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-brand-dark to-transparent pt-12">
+                <button onclick="startProcess('grind')" class="btn-glow w-full bg-purple-600 text-white font-extrabold py-4 rounded-xl text-sm shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                    INJEKSI SCRIPT
+                </button>
+            </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION -->
-        <nav class="bottom-nav glass-panel" id="bottomNav" style="display: none;">
-            <div class="nav-item active" onclick="switchTab('home', this)">
-                <div class="nav-icon">🏠</div>
-                <span>Beranda</span>
+        <!-- ================= 5. AFK PAGE ================= -->
+        <div id="page-afk" class="page">
+            <div class="px-6 pt-8 pb-4 flex items-center gap-4 z-10">
+                <button onclick="navTo('home')" class="w-10 h-10 glass rounded-full flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2 class="text-lg font-bold">AFK & Booster</h2>
             </div>
-            <div class="nav-item" onclick="switchTab('robux', this)">
-                <div class="nav-icon">💎</div>
-                <span>Robux</span>
+            
+            <div class="scroll-area px-6">
+                <div class="glass-panel mb-6 text-center py-8">
+                    <h3 class="font-bold text-lg mb-1">AFK Timer</h3>
+                    <p class="text-[11px] text-gray-400 mb-6">Mencegah kick dari server.</p>
+                    <div class="text-5xl font-mono text-neon-cyan mb-8 drop-shadow-[0_0_15px_rgba(0,229,255,0.4)]" id="afkClock">00:00:00</div>
+                    <button id="btnAfk" onclick="toggleAfk()" class="w-full bg-white/5 border border-white/20 py-3 rounded-xl font-bold text-sm">MULAI AFK</button>
+                </div>
+
+                <div class="glass-panel mb-6 text-center py-8">
+                    <h3 class="font-bold text-lg mb-1">Memory Booster</h3>
+                    <p class="text-[11px] text-gray-400 mb-6">Optimalkan performa HP.</p>
+                    <div class="w-full h-2 bg-black/50 rounded-full mb-6 overflow-hidden"><div id="boostBar" class="h-full bg-neon-cyan w-0 transition-all duration-500"></div></div>
+                    <button onclick="runBooster()" class="w-full bg-white/5 border border-white/20 py-3 rounded-xl font-bold text-sm">BOOST SEKARANG</button>
+                </div>
             </div>
-            <div class="nav-item" onclick="switchTab('history', this)">
-                <div class="nav-icon">📜</div>
-                <span>Riwayat</span>
+        </div>
+
+        <!-- ================= 6. BOOST PAGE (DUMMY) ================= -->
+        <div id="page-boost" class="page">
+            <div class="px-6 pt-8 pb-4 flex items-center gap-4 z-10">
+                <button onclick="navTo('home')" class="w-10 h-10 glass rounded-full flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2 class="text-lg font-bold">FPS Booster</h2>
             </div>
-            <div class="nav-item" onclick="switchTab('profile', this)">
-                <div class="nav-icon">👤</div>
-                <span>Profil</span>
+             <div class="scroll-area px-6 flex items-center justify-center h-full">
+                <div class="text-center">
+                    <i class="fa-solid fa-bolt text-6xl text-neon-green mb-6 drop-shadow-[0_0_20px_rgba(0,255,65,0.5)]"></i>
+                    <h2 class="text-xl font-bold mb-2">Optimasi Sistem</h2>
+                    <p class="text-sm text-gray-400 mb-8">Tingkatkan FPS dan turunkan Ping game Anda.</p>
+                    <button onclick="navTo('afk')" class="bg-neon-green text-black font-bold py-3 px-8 rounded-xl">BUKA TOOLS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= BOTTOM NAVIGATION (SEMBUNYI DI LOGIN) ================= -->
+        <nav id="bottomNav" class="absolute bottom-0 left-0 w-full glass border-t border-white/10 flex justify-around py-4 pb-6 z-50 transition-transform" style="transform: translateY(100%);">
+            <div onclick="switchTab('home', this)" class="nav-item flex flex-col items-center text-neon-cyan cursor-pointer">
+                <i class="fa-solid fa-house text-xl mb-1"></i><span class="text-[10px] font-semibold">Beranda</span>
+            </div>
+            <div onclick="switchTab('robux', this)" class="nav-item flex flex-col items-center text-gray-500 hover:text-white cursor-pointer">
+                <i class="fa-solid fa-gem text-xl mb-1"></i><span class="text-[10px] font-semibold">Robux</span>
+            </div>
+            <div onclick="switchTab('afk', this)" class="nav-item flex flex-col items-center text-gray-500 hover:text-white cursor-pointer">
+                <i class="fa-solid fa-sliders text-xl mb-1"></i><span class="text-[10px] font-semibold">Tools</span>
+            </div>
+            <div onclick="switchTab('profile', this)" class="nav-item flex flex-col items-center text-gray-500 hover:text-white cursor-pointer">
+                <i class="fa-regular fa-user text-xl mb-1"></i><span class="text-[10px] font-semibold">Profil</span>
             </div>
         </nav>
 
+        <!-- PROFILE PAGE -->
+        <div id="page-profile" class="page">
+             <div class="px-6 pt-8 pb-4 flex items-center gap-4 z-10">
+                <button onclick="navTo('home')" class="w-10 h-10 glass rounded-full flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2 class="text-lg font-bold">Profil Saya</h2>
+            </div>
+            <div class="scroll-area px-6">
+                 <div class="glass-panel text-center py-8 mb-6">
+                    <img src="https://tr.rbxcdn.com/38c6edcb50633730ff4cf39ac8859840/150/150/AvatarHeadshot/Png" class="w-24 h-24 rounded-full mx-auto border-4 border-neon-cyan mb-4 bg-gray-800 shadow-[0_0_20px_rgba(0,229,255,0.3)]">
+                    <h2 id="profileUsername" class="text-xl font-bold">Player</h2>
+                    <span class="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-[10px] font-bold px-3 py-1 rounded-full mt-2 inline-block">★ VIP MEMBER</span>
+                 </div>
+                 <div class="glass-panel">
+                    <div class="flex justify-between items-center py-4 border-b border-white/5"><span class="text-sm font-semibold">Pengaturan Akun</span><i class="fa-solid fa-chevron-right text-gray-500"></i></div>
+                    <div class="flex justify-between items-center py-4 border-b border-white/5"><span class="text-sm font-semibold">Keamanan</span><i class="fa-solid fa-chevron-right text-gray-500"></i></div>
+                    <div class="flex justify-between items-center py-4 text-red-500" onclick="location.reload()"><span class="text-sm font-semibold">Keluar</span><i class="fa-solid fa-chevron-right"></i></div>
+                 </div>
+            </div>
+        </div>
+
     </div>
 
-    <!-- ================= OVERLAY TERMINAL (PROSES) ================= -->
-    <div id="processOverlay" class="overlay hidden">
-        <div class="glass-panel terminal-panel">
-            <div class="terminal-top">
-                <div class="term-dots"><span></span><span></span><span></span></div>
-                <span class="term-title">nexus@root:~</span>
+    <!-- ================= OVERLAY TERMINAL ================= -->
+    <div id="processOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[9999] hidden items-center justify-center p-6">
+        <div class="glass-panel w-full max-w-sm overflow-hidden border-neon-cyan shadow-[0_0_40px_rgba(0,229,255,0.2)]">
+            <div class="bg-black/50 px-4 py-3 border-b border-white/10 flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="ml-auto text-xs text-gray-400 font-mono">nexus@root:~</span>
             </div>
-            <div class="terminal-content">
-                <div class="spinner-ring"></div>
-                <h2 id="termTitle">MEMPROSES...</h2>
-                <div class="term-logs" id="termLogs"></div>
-                <div class="progress-track"><div class="progress-fill" id="termProgress"></div></div>
+            <div class="p-6 text-center">
+                <div class="w-12 h-12 border-4 border-neon-cyan/20 border-t-neon-cyan rounded-full animate-spin mx-auto mb-6"></div>
+                <h2 id="termTitle" class="font-bold text-neon-cyan text-sm tracking-widest uppercase mb-4">MEMPROSES...</h2>
+                <div id="termLogs" class="text-left font-mono text-[10px] text-neon-green h-24 overflow-hidden flex flex-col justify-end mb-4"></div>
+                <div class="w-full h-1 bg-black/50 rounded-full overflow-hidden">
+                    <div id="termProgress" class="h-full bg-neon-cyan w-0 transition-all duration-100"></div>
+                </div>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        // STATE
+        let currentUser = "";
+        let selectedNominal = 0;
+        let isAfkActive = false;
+        let afkInterval = null;
+        let afkSeconds = 0;
+
+        const pages = document.querySelectorAll('.page');
+        const nav = document.getElementById('bottomNav');
+        const overlay = document.getElementById('processOverlay');
+        const termProgress = document.getElementById('termProgress');
+        const termLogs = document.getElementById('termLogs');
+
+        // 1. NAVIGASI
+        function navTo(pageId) {
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            // Atur navigasi bawah
+            if (pageId === 'login') {
+                nav.style.transform = 'translateY(100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('text-neon-cyan');
+                item.classList.add('text-gray-500');
+            });
+            // Cari nav item yang cocok (jika ada)
+            const navItems = document.querySelectorAll('.nav-item');
+            if(pageId === 'home') navItems[0].classList.add('text-neon-cyan');
+            if(pageId === 'robux') navItems[1].classList.add('text-neon-cyan');
+            if(pageId === 'afk' || pageId === 'grind' || pageId === 'boost') navItems[2].classList.add('text-neon-cyan');
+            if(pageId === 'profile') navItems[3].classList.add('text-neon-cyan');
+        }
+
+        // 2. LOGIN
+        function handleLogin() {
+            const input = document.getElementById('usernameInput').value.trim();
+            if (!input) return alert("Username tidak boleh kosong!");
+
+            currentUser = input;
+            document.getElementById('loginLoader').classList.remove('hidden');
+            document.getElementById('loginText').innerText = "MEMPROSES...";
+            
+            setTimeout(() => {
+                document.getElementById('loginLoader').classList.add('hidden');
+                document.getElementById('loginText').innerText = "OTORISASI AKUN";
+                
+                document.getElementById('homeUsername').innerText = currentUser;
+                document.getElementById('profileUsername').innerText = currentUser;
+                
+                navTo('home');
+            }, 1500);
+        }
+
+        // 3. SWITCH TAB
+        function switchTab(pageId, el) {
+            navTo(pageId);
+        }
+
+        // 4. ROBUX
+        function selectNominal(el, amount) {
+            document.querySelectorAll('.nominal-card').forEach(c => {
+                c.classList.remove('border-neon-cyan', 'bg-neon-cyan/10');
+                c.classList.add('border-white/10');
+            });
+            el.classList.remove('border-white/10');
+            el.classList.add('border-neon-cyan', 'bg-neon-cyan/10');
+            selectedNominal = amount;
+            document.getElementById('customRobux').value = "";
+        }
+
+        function handleCustom() {
+            document.querySelectorAll('.nominal-card').forEach(c => {
+                c.classList.remove('border-neon-cyan', 'bg-neon-cyan/10');
+                c.classList.add('border-white/10');
+            });
+            let val = parseInt(document.getElementById('customRobux').value);
+            if (val > 10000) {
+                document.getElementById('customRobux').value = 10000;
+                val = 10000;
+            }
+            selectedNominal = val || 0;
+        }
+
+        // 5. TOGGLE GRIND
+        function toggleSwitch(el) {
+            el.classList.toggle('active');
+            const switchUi = el.querySelector('.switch');
+            const knob = el.querySelector('.knob');
+            if (el.classList.contains('active')) {
+                switchUi.classList.replace('bg-gray-700', 'bg-neon-green/30');
+                knob.style.transform = 'translateX(24px)';
+                knob.style.backgroundColor = '#00FF41';
+            } else {
+                switchUi.classList.replace('bg-neon-green/30', 'bg-gray-700');
+                knob.style.transform = 'translateX(0)';
+                knob.style.backgroundColor = '#fff';
+            }
+        }
+
+        // 6. PROSES OVERLAY
+        function startProcess(type) {
+            if (type === 'robux' && selectedNominal <= 0) return alert("Pilih nominal!");
+            
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            termProgress.style.width = "0%";
+            termLogs.innerHTML = "";
+            
+            const title = document.getElementById('termTitle');
+            title.innerText = type === 'robux' ? "MENGHUBUNGKAN..." : "MEMBACA MEMORI...";
+
+            const logs = type === 'robux' ? [
+                "> Menginisialisasi koneksi aman...",
+                `> Memverifikasi akun ${currentUser}...`,
+                "> Bypass Firewall... [OK]",
+                `> Menyuntikkan ${selectedNominal} R$...`,
+                "> Proses Selesai."
+            ] : [
+                "> Menghubungkan ke Memory Game...",
+                "> Mencari alamat Script...",
+                "> Membaca fungsi Auto-Farm...",
+                "> Bypass Anti-Cheat... [OK]",
+                "> Injecting Script... Success."
+            ];
+
+            let currentLog = 0;
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                progress += 5;
+                termProgress.style.width = progress + "%";
+                
+                if (progress % 20 === 0 && currentLog < logs.length) {
+                    const p = document.createElement('p');
+                    p.innerText = logs[currentLog];
+                    termLogs.appendChild(p);
+                    currentLog++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    title.innerText = "BERHASIL!";
+                    termProgress.style.backgroundColor = "var(--neon-green)";
+                    
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        overlay.classList.remove('flex');
+                        if (type === 'robux') {
+                            alert(`Berhasil mengirim ${selectedNominal} Robux ke ${currentUser}!`);
+                            selectedNominal = 0;
+                        } else {
+                            alert(`Script Auto-Grind Aktif!`);
+                        }
+                        navTo('home');
+                    }, 1500);
+                }
+            }, 100);
+        }
+
+        // 7. AFK & BOOSTER
+        function toggleAfk() {
+            const btn = document.getElementById('btnAfk');
+            const clock = document.getElementById('afkClock');
+
+            if (!isAfkActive) {
+                isAfkActive = true;
+                btn.innerText = "MATIKAN AFK";
+                btn.classList.replace('border-white/20', 'border-neon-red');
+                btn.classList.replace('text-white', 'text-neon-red');
+                
+                afkInterval = setInterval(() => {
+                    afkSeconds++;
+                    let h = Math.floor(afkSeconds / 3600).toString().padStart(2, '0');
+                    let m = Math.floor((afkSeconds % 3600) / 60).toString().padStart(2, '0');
+                    let s = (afkSeconds % 60).toString().padStart(2, '0');
+                    clock.innerText = `${h}:${m}:${s}`;
+                }, 1000);
+            } else {
+                isAfkActive = false;
+                btn.innerText = "MULAI AFK";
+                btn.classList.replace('border-neon-red', 'border-white/20');
+                btn.classList.replace('text-neon-red', 'text-white');
+                clearInterval(afkInterval);
+            }
+        }
+
+        function runBooster() {
+            const bar = document.getElementById('boostBar');
+            bar.style.width = "0%";
+            setTimeout(() => {
+                bar.style.width = "100%";
+                setTimeout(() => {
+                    alert("RAM Dibersihkan!\nPing: 10ms");
+                    bar.style.width = "0%";
+                }, 1500);
+            }, 100);
+        }
+    </script>
 </body>
-</html>
+                    </html>
