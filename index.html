@@ -3,164 +3,320 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>RBX Ultimate Hub</title>
-    <!-- Panggil Font Gaming -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Nexus RBX - Premium Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- BACKGROUND LIQUID -->
-    <div class="bg-blur"></div>
+    <div class="bg-blur-layer">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
 
-    <div class="app-container">
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-shell">
         
-        <!-- ================= SCREEN 1: LOGIN ================= -->
-        <div id="screen-login" class="screen active">
-            <div class="glass-card">
-                <h1 class="logo-text">NEXUS <span class="accent">RBX</span></h1>
-                <p class="subtitle">Masukkan Username Roblox Anda</p>
-                
-                <div class="input-group">
-                    <input type="text" id="usernameInput" placeholder="Username..." required>
+        <!-- ================= SCREEN: LOGIN ================= -->
+        <div id="screen-login" class="view active">
+            <div class="login-wrapper">
+                <div class="glass-panel login-card">
+                    <div class="brand-logo">
+                        <div class="logo-icon">N</div>
+                        <h1 class="brand-name">NEXUS<span>RBX</span></h1>
+                        <p class="brand-tagline">PREMIUM GAMING UTILITY</p>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label>Username Roblox</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">@</span>
+                            <input type="text" id="usernameInput" placeholder="Masukkan username Anda">
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="handleLogin()">
+                        <span>OTORISASI AKUN</span>
+                        <div class="loader hidden" id="loginLoader"></div>
+                    </button>
+                    
+                    <p class="login-footer">Dengan masuk, Anda menyetujui Ketentuan Layanan.</p>
                 </div>
-                
-                <button class="btn-glass primary" onclick="login()">LOGIN</button>
-                <p class="status-text" id="loginStatus"></p>
             </div>
         </div>
 
-        <!-- ================= SCREEN 2: DASHBOARD ================= -->
-        <div id="screen-dashboard" class="screen">
-            <div class="header-dash glass-card">
-                <div class="user-info">
-                    <div class="avatar"></div>
-                    <div>
-                        <h3 id="dashUsername">Player</h3>
-                        <p>Status: <span class="text-green">Premium</span></p>
+        <!-- ================= SCREEN: DASHBOARD (HOME) ================= -->
+        <div id="screen-home" class="view">
+            <header class="app-header glass-panel">
+                <div class="user-meta">
+                    <div class="avatar-container">
+                        <div class="avatar-img"></div>
+                        <div class="status-dot online"></div>
+                    </div>
+                    <div class="user-text">
+                        <span class="greeting">Selamat Datang,</span>
+                        <h3 id="homeUsername">Player</h3>
                     </div>
                 </div>
-                <div class="shield-icon">🛡️</div>
-            </div>
+                <div class="header-actions">
+                    <div class="icon-btn">🔔</div>
+                </div>
+            </header>
 
-            <div class="grid-menu">
-                <div class="glass-card menu-item" onclick="openMenu('robux')">
-                    <span class="icon">💎</span>
-                    <h3>Robux Gen</h3>
+            <div class="scroll-content">
+                <!-- Banner Card -->
+                <div class="glass-panel banner-card">
+                    <div class="banner-content">
+                        <span class="badge-premium">PRO MEMBER</span>
+                        <h2>Nexus RBX Ultimate</h2>
+                        <p>Akses semua fitur premium tanpa batas.</p>
+                        <button class="btn-small" onclick="navigateTo('robux')">Mulai Sekarang</button>
+                    </div>
+                    <div class="banner-graphic">💎</div>
                 </div>
-                <div class="glass-card menu-item" onclick="openMenu('grind')">
-                    <span class="icon">⚔️</span>
-                    <h3>Auto-Grind</h3>
+
+                <!-- Quick Actions -->
+                <div class="section-title">
+                    <h4>Layanan Cepat</h4>
+                    <span class="see-all">Lihat Semua</span>
                 </div>
-                <div class="glass-card menu-item" onclick="openMenu('afk')">
-                    <span class="icon">⏱️</span>
-                    <h3>AFK Mode</h3>
+                <div class="quick-grid">
+                    <div class="glass-panel quick-item" onclick="navigateTo('robux')">
+                        <div class="q-icon">💎</div>
+                        <span>Robux Gen</span>
+                    </div>
+                    <div class="glass-panel quick-item" onclick="navigateTo('grind')">
+                        <div class="q-icon">⚔️</div>
+                        <span>Auto-Grind</span>
+                    </div>
+                    <div class="glass-panel quick-item" onclick="navigateTo('afk')">
+                        <div class="q-icon">⏱️</div>
+                        <span>AFK Mode</span>
+                    </div>
+                    <div class="glass-panel quick-item" onclick="navigateTo('history')">
+                        <div class="q-icon">📜</div>
+                        <span>Riwayat</span>
+                    </div>
                 </div>
-                <div class="glass-card menu-item" onclick="openMenu('skin')">
-                    <span class="icon">👕</span>
-                    <h3>Skin & Item</h3>
+
+                <!-- Recent Activity (Dummy) -->
+                <div class="section-title">
+                    <h4>Aktivitas Terakhir</h4>
                 </div>
-                <div class="glass-card menu-item" onclick="openMenu('boost')">
-                    <span class="icon">⚡</span>
-                    <h3>FPS Boost</h3>
+                <div class="glass-panel activity-list">
+                    <div class="activity-item">
+                        <div class="act-icon success">✓</div>
+                        <div class="act-detail">
+                            <h5>Generate Robux</h5>
+                            <p>Berhasil mengirim 1.000 R$</p>
+                        </div>
+                        <span class="act-time">2j lalu</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="act-icon info">i</div>
+                        <div class="act-detail">
+                            <h5>Auto-Grind Aktif</h5>
+                            <p>Script berjalan di background</p>
+                        </div>
+                        <span class="act-time">5j lalu</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= SCREEN 3: ROBUX GEN ================= -->
-        <div id="screen-robux" class="screen">
-            <div class="top-nav">
-                <button class="btn-back" onclick="goBack()">← Kembali</button>
-                <h2>Robux Gen</h2>
-            </div>
-            <div class="glass-card">
-                <p class="desc">Pilih nominal Robux yang ingin dikirim.</p>
-                <div class="nominal-grid">
-                    <div class="nominal-item" onclick="selectNominal(this, 10)">10 R$</div>
-                    <div class="nominal-item" onclick="selectNominal(this, 20)">20 R$</div>
-                    <div class="nominal-item" onclick="selectNominal(this, 30)">30 R$</div>
-                    <div class="nominal-item" onclick="selectNominal(this, 250)">250 R$</div>
-                    <div class="nominal-item" onclick="selectNominal(this, 500)">500 R$</div>
-                    <div class="nominal-item" onclick="selectNominal(this, 1000)">1.000 R$</div>
-                    <div class="nominal-item" onclick="selectNominal(this, 5000)">5.000 R$</div>
-                </div>
-                
-                <div class="input-group" style="margin-top: 15px;">
-                    <input type="number" id="customRobux" placeholder="Custom Amount (Max 10.000)" max="10000" oninput="selectCustom()">
+        <!-- ================= SCREEN: ROBUX ================= -->
+        <div id="screen-robux" class="view">
+            <header class="app-header glass-panel">
+                <button class="btn-back" onclick="navigateTo('home')">❮</button>
+                <h3>Robux Generator</h3>
+                <div class="icon-btn">⚙️</div>
+            </header>
+
+            <div class="scroll-content">
+                <div class="glass-panel main-action-card">
+                    <div class="action-header">
+                        <div class="icon-large">💎</div>
+                        <div>
+                            <h3>Pilih Nominal</h3>
+                            <p>Pilih jumlah Robux yang diinginkan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nominal-grid">
+                        <div class="nominal-card" onclick="selectNominal(this, 10)"><span>10</span> R$</div>
+                        <div class="nominal-card" onclick="selectNominal(this, 50)"><span>50</span> R$</div>
+                        <div class="nominal-card" onclick="selectNominal(this, 100)"><span>100</span> R$</div>
+                        <div class="nominal-card" onclick="selectNominal(this, 500)"><span>500</span> R$</div>
+                        <div class="nominal-card" onclick="selectNominal(this, 1000)"><span>1K</span> R$</div>
+                        <div class="nominal-card" onclick="selectNominal(this, 5000)"><span>5K</span> R$</div>
+                    </div>
+
+                    <div class="input-field mt-20">
+                        <label>Custom Amount (Max 10.000)</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">R$</span>
+                            <input type="number" id="customRobux" placeholder="0" max="10000" oninput="handleCustom()">
+                        </div>
+                    </div>
                 </div>
 
-                <button class="btn-glass primary" onclick="processRobux()">GENERATE SEKARANG</button>
+                <div class="glass-panel info-card">
+                    <p>⚠️ Pastikan username sudah benar. Robux akan dikirim dalam 1-5 menit.</p>
+                </div>
+            </div>
+            
+            <div class="bottom-action-bar glass-panel">
+                <button class="btn-primary w-100" onclick="startProcess('robux')">KONFIRMASI TRANSFER</button>
             </div>
         </div>
 
-        <!-- ================= SCREEN 4: AUTO GRIND ================= -->
-        <div id="screen-grind" class="screen">
-            <div class="top-nav">
-                <button class="btn-back" onclick="goBack()">← Kembali</button>
-                <h2>Auto-Grind</h2>
-            </div>
-            <div class="glass-card">
-                <p class="desc">Pilih fitur Auto-Grind untuk game Anda.</p>
-                
-                <div class="toggle-item" onclick="toggleSwitch(this)">
-                    <span>Auto Farm Coins</span>
-                    <div class="switch"><div class="knob"></div></div>
-                </div>
-                <div class="toggle-item" onclick="toggleSwitch(this)">
-                    <span>Auto Rebirth</span>
-                    <div class="switch"><div class="knob"></div></div>
-                </div>
-                <div class="toggle-item" onclick="toggleSwitch(this)">
-                    <span>Auto Collect Items</span>
-                    <div class="switch"><div class="knob"></div></div>
-                </div>
+        <!-- ================= SCREEN: AUTO GRIND ================= -->
+        <div id="screen-grind" class="view">
+            <header class="app-header glass-panel">
+                <button class="btn-back" onclick="navigateTo('home')">❮</button>
+                <h3>Auto-Grind System</h3>
+                <div class="icon-btn">⚙️</div>
+            </header>
 
-                <button class="btn-glass primary" style="margin-top: 25px;" onclick="startGrind()">MULAI GRINDING</button>
+            <div class="scroll-content">
+                <div class="glass-panel main-action-card">
+                    <div class="action-header">
+                        <div class="icon-large">⚔️</div>
+                        <div>
+                            <h3>Konfigurasi Script</h3>
+                            <p>Aktifkan modul untuk memulai</p>
+                        </div>
+                    </div>
+
+                    <div class="toggle-list">
+                        <div class="toggle-item" onclick="toggleSwitch(this)">
+                            <div class="toggle-info">
+                                <h5>Auto Farm Coins</h5>
+                                <p>Mengumpulkan koin otomatis</p>
+                            </div>
+                            <div class="switch-ui"><div class="knob"></div></div>
+                        </div>
+                        <div class="toggle-item" onclick="toggleSwitch(this)">
+                            <div class="toggle-info">
+                                <h5>Auto Rebirth</h5>
+                                <p>Rebirth otomatis saat syarat terpenuhi</p>
+                            </div>
+                            <div class="switch-ui"><div class="knob"></div></div>
+                        </div>
+                        <div class="toggle-item" onclick="toggleSwitch(this)">
+                            <div class="toggle-info">
+                                <h5>Bypass Anti-Cheat</h5>
+                                <p>Menghindari deteksi sistem</p>
+                            </div>
+                            <div class="switch-ui"><div class="knob"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom-action-bar glass-panel">
+                <button class="btn-primary w-100" onclick="startProcess('grind')">INJEKSI SCRIPT</button>
             </div>
         </div>
 
-        <!-- ================= SCREEN 5: AFK & BOOST (GABUNG) ================= -->
-        <div id="screen-afk" class="screen">
-            <div class="top-nav">
-                <button class="btn-back" onclick="goBack()">← Kembali</button>
-                <h2>AFK & Boost</h2>
-            </div>
-            <div class="glass-card" style="text-align: center;">
-                <h3>AFK Mode (Anti-Kick)</h3>
-                <p class="desc">Mencegah Anda keluar dari server Roblox.</p>
-                <div class="clock" id="afkClock">00:00:00</div>
-                <button class="btn-glass primary" id="btnAfk" onclick="toggleAfk()">AKTIFKAN AFK</button>
-            </div>
+        <!-- ================= SCREEN: AFK ================= -->
+        <div id="screen-afk" class="view">
+            <header class="app-header glass-panel">
+                <button class="btn-back" onclick="navigateTo('home')">❮</button>
+                <h3>AFK & Booster</h3>
+                <div class="icon-btn">⚙️</div>
+            </header>
 
-            <div class="glass-card" style="text-align: center; margin-top: 15px;">
-                <h3>System Booster</h3>
-                <p class="desc">Optimalkan RAM & Ping.</p>
-                <div class="progress-bar"><div class="fill" id="boostFill"></div></div>
-                <button class="btn-glass secondary" onclick="boostSystem()">BOOST NOW</button>
+            <div class="scroll-content">
+                <div class="glass-panel main-action-card text-center">
+                    <h3>AFK Timer</h3>
+                    <p class="text-muted">Mencegah kick dari server</p>
+                    <div class="digital-clock" id="afkClock">00:00:00</div>
+                    <button class="btn-outline w-100" id="btnAfk" onclick="toggleAfk()">MULAI AFK</button>
+                </div>
+
+                <div class="glass-panel main-action-card text-center mt-20">
+                    <h3>Memory Booster</h3>
+                    <p class="text-muted">Optimalkan RAM perangkat</p>
+                    <div class="progress-bar"><div class="progress-fill" id="boostBar"></div></div>
+                    <button class="btn-outline w-100" onclick="runBooster()">BOOST SEKARANG</button>
+                </div>
             </div>
         </div>
 
-        <!-- SCREEN SKIN (DUMMY) -->
-        <div id="screen-skin" class="screen">
-             <div class="top-nav">
-                <button class="btn-back" onclick="goBack()">← Kembali</button>
-                <h2>Skin & Avatar</h2>
+        <!-- ================= SCREEN: HISTORY ================= -->
+        <div id="screen-history" class="view">
+            <header class="app-header glass-panel">
+                <button class="btn-back" onclick="navigateTo('home')">❮</button>
+                <h3>Riwayat Transaksi</h3>
+            </header>
+            <div class="scroll-content">
+                <div class="glass-panel empty-state">
+                    <div class="empty-icon">📜</div>
+                    <h3>Belum Ada Riwayat</h3>
+                    <p>Semua transaksi Anda akan muncul di sini.</p>
+                </div>
             </div>
-            <div class="glass-card" style="text-align: center;">
-                <p class="desc">Fitur dalam pengembangan. Silakan cek kembali nanti.</p>
+        </div>
+
+        <!-- ================= BOTTOM NAVIGATION ================= -->
+        <nav class="bottom-nav glass-panel" id="bottomNav">
+            <div class="nav-item active" onclick="switchTab('home', this)">
+                <div class="nav-icon">🏠</div>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('robux', this)">
+                <div class="nav-icon">💎</div>
+                <span>Robux</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('history', this)">
+                <div class="nav-icon">📜</div>
+                <span>Riwayat</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('profile', this)">
+                <div class="nav-icon">👤</div>
+                <span>Profil</span>
+            </div>
+        </nav>
+
+        <!-- SCREEN PROFILE (DUMMY) -->
+        <div id="screen-profile" class="view">
+            <header class="app-header glass-panel">
+                <h3>Profil Saya</h3>
+                <div class="icon-btn">⚙️</div>
+            </header>
+            <div class="scroll-content">
+                <div class="glass-panel profile-header-card text-center">
+                    <div class="avatar-large"></div>
+                    <h2 id="profileUsername">Player</h2>
+                    <span class="badge-vip">★ VIP MEMBER</span>
+                </div>
+                <div class="glass-panel mt-20">
+                    <div class="menu-list">
+                        <div class="menu-list-item">Pengaturan Akun <span>❯</span></div>
+                        <div class="menu-list-item">Keamanan <span>❯</span></div>
+                        <div class="menu-list-item text-danger">Keluar <span>❯</span></div>
+                    </div>
+                </div>
             </div>
         </div>
 
     </div>
 
-    <!-- ================= OVERLAY LOADING (GIMIK) ================= -->
-    <div id="overlay" class="overlay hidden">
-        <div class="glass-card loading-card">
-            <div class="spinner"></div>
-            <h2 id="loadingTitle">Memproses...</h2>
-            <p id="loadingLog" style="font-family: monospace; color: #00e5ff; font-size: 12px; margin-top: 15px;"></p>
-            <div class="progress-container">
-                <div class="progress-bar-inner" id="progressBar"></div>
+    <!-- ================= OVERLAY TERMINAL (PROSES) ================= -->
+    <div id="processOverlay" class="overlay hidden">
+        <div class="glass-panel terminal-panel">
+            <div class="terminal-top">
+                <div class="term-dots"><span></span><span></span><span></span></div>
+                <span class="term-title">nexus@root:~</span>
+            </div>
+            <div class="terminal-content">
+                <div class="spinner-ring"></div>
+                <h2 id="termTitle">MEMPROSES...</h2>
+                <div class="term-logs" id="termLogs"></div>
+                <div class="progress-track"><div class="progress-fill" id="termProgress"></div></div>
             </div>
         </div>
     </div>
